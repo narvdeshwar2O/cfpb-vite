@@ -94,7 +94,7 @@ app.get("/health", async (_req: Request, res: Response) => {
 });
 
 // Guard application routes
-app.use(runtimeSyncFilter);
+//app.use(runtimeSyncFilter);
 
 app.use("/auth", authRouter);
 app.use("/admin", adminRouter);
