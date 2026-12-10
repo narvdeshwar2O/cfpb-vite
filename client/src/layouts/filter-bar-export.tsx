@@ -24,14 +24,17 @@ export const FilterBarExport = React.memo(function FilterBarExport() {
     if (!printWindow) return;
 
     printWindow.document.write('<html><head><title>&#8203;</title>');
-    printWindow.document.write('<script src="https://cdn.tailwindcss.com"></script>');
     printWindow.document.write('<style>');
-    printWindow.document.write('@page { size: A4 landscape; margin: 0; }');
-    printWindow.document.write('body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 15mm; }');
-    printWindow.document.write('table { width: 100%; border-collapse: collapse; font-size: 8px; table-layout: fixed; }');
-    printWindow.document.write('th, td { border: 1px solid #cbd5e1; padding: 4px; text-align: center; word-wrap: break-word; overflow-wrap: break-word; }');
-    printWindow.document.write('th { background-color: #f8fafc; font-weight: bold; color: #334155; }');
-    printWindow.document.write('@media print { body { zoom: 0.75; } }');
+    printWindow.document.write('@page { size: A4 landscape; margin: 10mm; }');
+    printWindow.document.write('html, body { margin: 0; padding: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; color: #1e293b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+    printWindow.document.write('h2 { margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: #1e293b; }');
+    printWindow.document.write('table { width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed; }');
+    printWindow.document.write('thead { display: table-header-group; }');
+    printWindow.document.write('tbody, tfoot { display: table-row-group; }');
+    printWindow.document.write('tr { break-inside: avoid; page-break-inside: avoid; }');
+    printWindow.document.write('th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; vertical-align: middle; word-wrap: break-word; overflow-wrap: break-word; }');
+    printWindow.document.write('th { background-color: #f8fafc; font-weight: 700; color: #334155; }');
+    printWindow.document.write('tr.data-table-total-row td { font-weight: 700; background-color: #f1f5f9; color: #1e293b; }');
     printWindow.document.write('</style>');
     printWindow.document.write('</head><body>');
     

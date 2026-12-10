@@ -1,7 +1,7 @@
 import React from "react";
 import { LogOut } from "lucide-react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { NAV_LINKS } from "@/constants/navigation"
+import { ADMIN_NAV_LINKS, NAV_LINKS } from "@/constants/navigation"
 import { useAuth } from "@/context/AuthContext"
 
 export const Header = React.memo(function Header() {
@@ -10,22 +10,31 @@ export const Header = React.memo(function Header() {
 
   const { user, logout } = useAuth();
 
+  const cleanPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   let title = "NAFIS Dashboard";
   let currentIcon = null;
 
   for (const link of NAV_LINKS) {
-    if (link.href === pathname) {
+    if (link.href === cleanPath) {
       title = link.label;
       currentIcon = link.icon;
       break;
     }
     if (link.children) {
-      const child = link.children.find((c: { href: string; label: string }) => c.href === pathname);
+      const child = link.children.find((c: { href: string; label: string }) => c.href === cleanPath);
       if (child) {
         title = child.label;
         currentIcon = link.icon; // Use parent icon for children
         break;
       }
+    }
+  }
+
+  if (title === "NAFIS Dashboard") {
+    const adminLink = ADMIN_NAV_LINKS.find((link) => link.href === cleanPath);
+    if (adminLink) {
+      title = adminLink.label;
+      currentIcon = adminLink.icon;
     }
   }
 

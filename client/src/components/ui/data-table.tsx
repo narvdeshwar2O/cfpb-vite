@@ -6,7 +6,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableFooter,
 } from "@/components/ui/table";
 
 export interface ColumnDef<T> {
@@ -164,10 +163,8 @@ export function DataTable<T>({
               </TableRow>
             ))
           )}
-        </TableBody>
-        {showTotals && data && data.length > 0 && (
-          <TableFooter>
-            <TableRow>
+          {showTotals && data && data.length > 0 && (
+            <TableRow className="data-table-total-row border-t bg-slate-100 hover:bg-slate-100">
               {columns.map((col, colIndex) => {
                 let cellValue: ReactNode;
                 if (colIndex === 0) {
@@ -192,8 +189,8 @@ export function DataTable<T>({
                 );
               })}
             </TableRow>
-          </TableFooter>
-        )}
+          )}
+        </TableBody>
       </Table>
     </div>
   );

@@ -89,7 +89,7 @@ export function TenPrintPage() {
   }, [stateParam, districtParam, setFilter, isScoped]);
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full print:block print:h-auto">
       <FilterBar />
       <DataTable 
         columns={columns} 

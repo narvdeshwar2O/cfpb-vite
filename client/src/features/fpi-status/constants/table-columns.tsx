@@ -103,7 +103,7 @@ export const TEN_PRINTS_HEADERS: HeaderGroup[][] = [
   [
     { label: "Sl. No", colSpan: 1, rowSpan: 4 },
     { label: "State/UTs/CLEAs", colSpan: 1, rowSpan: 4 },
-    { label: "Total no. of TP (Arrested and Record) Enrolled Related Information", colSpan: 7 }
+    { label: "Total no. of TP (Arrested and Record) Enrolled Related Information", colSpan: 6 }
   ],
   [
     { label: "Total no. of Ten Prints enrolled", colSpan: 1, rowSpan: 3 },

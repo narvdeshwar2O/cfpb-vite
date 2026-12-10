@@ -13,8 +13,8 @@ export function LoginForm() {
   const { login } = useAuth()
   const [ldapEnabled, setLdapEnabled] = useState(false)
   const [authType, setAuthType] = useState<"local" | "ldap">("local")
-  const [email, setEmail] = useState("admin")
-  const [password, setPassword] = useState("admin")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [error, setError] = useState(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);

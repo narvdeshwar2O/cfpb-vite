@@ -5,3 +5,7 @@
 .env
 *.md
 sql
+images
+*.docx
+user_manual
+docs

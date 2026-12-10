@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import React, { useCallback, useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -32,7 +32,6 @@ import {
   MoreHorizontal,
   Power,
   Trash2,
-  Users as UsersIcon,
 } from "lucide-react";
 import {
   deleteUser,
@@ -126,23 +125,7 @@ const AdminUsers: React.FC = () => {
   return (
     <div className="p-4">
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <UsersIcon className="h-5 w-5 text-blue-600" />
-            User Management
-          </CardTitle>
-          {/* <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={load} disabled={loading}>
-              <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-              Refresh
-            </Button>
-            <Button size="sm" onClick={() => openDialog("create")}>
-              <Plus className="mr-2 h-4 w-4" />
-              Add User
-            </Button>
-          </div> */}
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           {error && (
             <div className="mb-3 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
               {error}
